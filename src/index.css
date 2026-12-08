@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Geist", system-ui, -apple-system, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-padding-top: 76px;
+    background-color: #0F150E;
+    color: #DDE5D8;
+  }
+
+  h1, h2, h3, h4, .font-display, .font-headline {
+    font-family: var(--font-display);
+  }
+
+  .font-body, .font-label, .font-title {
+    font-family: var(--font-body);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F150E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30372E;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3E4A3C;
+}
