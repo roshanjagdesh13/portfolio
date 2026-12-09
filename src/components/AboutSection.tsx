@@ -25,15 +25,15 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
     : [];
 
   return (
-    <section id="about" className="border-b border-[#3E4A3C] py-12 md:py-20">
+    <section id="about" className="border-b border-[#2E2E36] py-12 md:py-20">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left 4 columns: Section title & Education */}
         <div className="flex flex-col gap-3 lg:col-span-4">
-          <span className="font-mono text-xs font-medium text-[#67DF70]">~/about-me</span>
-          <h2 className="font-headline text-[28px] font-semibold leading-[34px] text-[#DDE5D8] md:text-[36px] md:leading-[44px]">
+          <span className="font-mono text-xs font-medium text-[#D6C4A1]">~/about-me</span>
+          <h2 className="font-headline text-[28px] font-semibold leading-[34px] text-[#F2EFE9] md:text-[36px] md:leading-[44px]">
             About Me
           </h2>
-          <p className="font-mono text-xs leading-[18px] text-[#BDCAB8]">
+          <p className="font-mono text-xs leading-[18px] text-[#ACA9A2]">
             FAST National University (FAST-NUCES)
             <br />
             Peshawar Campus · 2023–Present
@@ -43,13 +43,13 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
             {PROFILE.education.map((edu) => (
               <div
                 key={edu.degree}
-                className="rounded border border-[#3E4A3C] bg-[#171D16] p-3"
+                className="rounded border border-[#2E2E36] bg-[#141417] p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#DDE5D8]">{edu.degree}</span>
-                  <span className="font-mono text-[11px] text-[#67DF70]">{edu.duration}</span>
+                  <span className="text-xs font-semibold text-[#F2EFE9]">{edu.degree}</span>
+                  <span className="font-mono text-[11px] text-[#D6C4A1]">{edu.duration}</span>
                 </div>
-                <p className="mt-0.5 text-xs text-[#BDCAB8]">{edu.institution}</p>
+                <p className="mt-0.5 text-xs text-[#ACA9A2]">{edu.institution}</p>
               </div>
             ))}
           </div>
@@ -57,7 +57,7 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
 
         {/* Right 8 columns: Bio + Interactive Technical Interests */}
         <div className="flex flex-col gap-6 lg:col-span-8">
-          <p className="text-[17px] leading-[28px] text-[#DDE5D8]">
+          <p className="text-[17px] leading-[28px] text-[#F2EFE9]">
             {PROFILE.aboutParagraphs[0]} {PROFILE.aboutParagraphs[1]}
           </p>
 
@@ -79,21 +79,20 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
                     isLastOdd ? 'sm:col-span-2' : ''
                   } ${
                     isSelected
-                      ? 'border-[#67DF70] bg-[#252C24]'
-                      : 'border-[#3E4A3C] bg-[#1B2119] hover:border-[#67DF70]/70'
+                      ? 'border-[#D6C4A1] bg-[#202026]'
+                      : 'border-[#2E2E36] bg-[#18181C] hover:border-[#D6C4A1]/70'
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon
-                      className="h-5 w-5 shrink-0"
-                      style={{ color: interest.accent }}
+                      className="h-5 w-5 shrink-0 text-[#D6C4A1]"
                       aria-hidden="true"
                     />
-                    <span className="truncate text-[16px] font-medium text-[#DDE5D8]">
+                    <span className="truncate text-[16px] font-medium text-[#F2EFE9]">
                       {interest.title}
                     </span>
                   </div>
-                  <span className="shrink-0 rounded-sm border border-[#3E4A3C] bg-[#171D16] px-2 py-0.5 font-mono text-[11px] text-[#BDCAB8]">
+                  <span className="shrink-0 rounded-sm border border-[#2E2E36] bg-[#141417] px-2 py-0.5 font-mono text-[11px] text-[#D6C4A1]">
                     {count} {count === 1 ? 'project' : 'projects'}
                   </span>
                 </button>
@@ -102,19 +101,19 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
           </div>
 
           {activeInterest && (
-            <div className="rounded-md border border-[#3E4A3C] bg-[#171D16] p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3E4A3C] pb-3">
+            <div className="rounded-md border border-[#2E2E36] bg-[#141417] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E2E36] pb-3">
                 <div>
-                  <span className="font-mono text-xs text-[#67DF70]">{activeInterest.code}</span>
-                  <h3 className="font-headline text-lg font-semibold text-[#DDE5D8]">
+                  <span className="font-mono text-xs text-[#D6C4A1]">{activeInterest.code}</span>
+                  <h3 className="font-headline text-lg font-semibold text-[#F2EFE9]">
                     {activeInterest.title}
                   </h3>
                 </div>
-                <span className="font-mono text-xs text-[#BDCAB8]">
+                <span className="font-mono text-xs text-[#ACA9A2]">
                   {activeInterest.technologies.join(' · ')}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#BDCAB8]">
+              <p className="mt-3 text-sm leading-relaxed text-[#ACA9A2]">
                 {activeInterest.description}
               </p>
               <div
@@ -127,7 +126,7 @@ export function AboutSection({ projects, onSelectProject }: AboutSectionProps) {
                     key={project.id}
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="flex items-center justify-between gap-2 rounded border border-[#3E4A3C] bg-[#1B2119] px-3.5 py-2.5 text-left text-xs font-medium text-[#DDE5D8] transition-colors hover:border-[#67DF70] hover:text-[#67DF70]"
+                    className="flex items-center justify-between gap-2 rounded border border-[#2E2E36] bg-[#18181C] px-3.5 py-2.5 text-left text-xs font-medium text-[#F2EFE9] transition-colors hover:border-[#D6C4A1] hover:text-[#D6C4A1]"
                   >
                     <span className="truncate">{project.title}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />

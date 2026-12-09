@@ -10,8 +10,8 @@
   html {
     font-family: var(--font-body);
     scroll-padding-top: 76px;
-    background-color: #0F150E;
-    color: #DDE5D8;
+    background-color: #0E0E10;
+    color: #F2EFE9;
   }
 
   h1, h2, h3, h4, .font-display, .font-headline {
@@ -33,14 +33,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F150E;
+  background: #0E0E10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30372E;
+  background: #2A2A31;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E4A3C;
+  background: #D6C4A1;
 }

@@ -24,7 +24,7 @@ export const TECHNICAL_INTERESTS: TechnicalInterest[] = [
     code: 'SYS-01',
     title: 'Software Engineering',
     shortLabel: 'Software Eng.',
-    accent: '#67DF70',
+    accent: '#D6C4A1',
     tagline: 'Modular architecture, OOP design, validation, and testable systems.',
     description:
       'Applying software design patterns, clean state management, and structured testing across desktop Java systems, cross-platform mobile kits, and interactive TypeScript applications.',
@@ -42,7 +42,7 @@ export const TECHNICAL_INTERESTS: TechnicalInterest[] = [
     code: 'NEURAL-02',
     title: 'Artificial Intelligence & Machine Learning',
     shortLabel: 'AI / ML',
-    accent: '#CEBDFF',
+    accent: '#D6C4A1',
     tagline: 'Anomaly detection, classification pipelines, and explainable risk models.',
     description:
       'Building supervised and unsupervised ML pipelines using scikit-learn and TensorFlow/Keras—from financial transaction anomaly scoring to high-energy cosmic-ray event classification.',
@@ -60,7 +60,7 @@ export const TECHNICAL_INTERESTS: TechnicalInterest[] = [
     code: 'CORE-03',
     title: 'Backend Development',
     shortLabel: 'Backend',
-    accent: '#7BD0FF',
+    accent: '#D6C4A1',
     tagline: 'REST APIs, relational data modeling, caching, and Linux environments.',
     description:
       'Designing structured relational schemas, RESTful APIs, authentication layers, and real-time event pipelines backed by PostgreSQL, MySQL, Redis, and Ubuntu Linux.',
@@ -78,7 +78,7 @@ export const TECHNICAL_INTERESTS: TechnicalInterest[] = [
     code: 'SEC-04',
     title: 'Cybersecurity',
     shortLabel: 'Cybersecurity',
-    accent: '#67DF70',
+    accent: '#D6C4A1',
     tagline: 'Defensive engineering, fraud telemetry, auth hardening, and audit integrity.',
     description:
       'Focusing on real-time banking fraud detection, Argon2id password hashing, JWT session protection, rate limiting, and tamper-evident audit logging.',
@@ -96,7 +96,7 @@ export const TECHNICAL_INTERESTS: TechnicalInterest[] = [
     code: 'ORBIT-05',
     title: 'Space Technology',
     shortLabel: 'Space Tech',
-    accent: '#7BD0FF',
+    accent: '#D6C4A1',
     tagline: 'Astrophysics signal classification and orbital telemetry exploration.',
     description:
       'Combining machine learning and astrophysics data pipelines—demonstrated by classifying ground-based Cherenkov gamma-ray telescope showers in MAGIC Gamma Telescope Classification.',

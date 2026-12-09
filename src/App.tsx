@@ -24,7 +24,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0F150E] text-[#DDE5D8]">
+    <div className="min-h-screen bg-[#0E0E10] text-[#F2EFE9]">
       <Navbar onOpenCv={() => setCvOpen(true)} />
       <main id="top" className="mx-auto max-w-6xl px-6">
         <Hero onOpenCv={() => setCvOpen(true)} />

@@ -1,65 +1,233 @@
-# Roshan Jagdesh — Developer Portfolio
+# 🌌 Roshan Jagdesh — Interactive Technology Universe
 
-Personal developer portfolio for **Roshan Jagdesh**, BS Computer Science student at FAST-NUCES Peshawar (2023–Present).
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://reactjs.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.187-black?logo=three.js)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.2-646cff?logo=vite)](https://vitejs.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Live on Vercel:** https://roshanjagdesh.vercel.app/
+> **A futuristic, interactive 3D portfolio experience where every skill is a character and every project has its own universe.**
 
-## Tech Stack
+[Live Demo](#) • [Documentation](#-documentation) • [Quick Start](#-quick-start) • [Features](#-core-concept--every-skill-has-its-own-character-and-environment)
 
-- **React 19** + **TypeScript** + **Vite 6**
-- **Tailwind CSS v4**
-- **Lucide React** for UI icons
-- **GitHub REST API Auto-Sync** (`src/hooks/useGitHubRepos.ts`) to automatically feature newly published public repositories from `@roshanjagdesh13`
+---
 
-## Project Structure
+# 🚀 Roshan Jagdesh — Interactive Technology Universe
 
-```text
-├── public/
-│   ├── assets/                 # Project SVG previews
-│   ├── profile.jpg             # Portrait photo
-│   └── Roshan_Jagdesh_CV.pdf   # Official CV
-├── src/
-│   ├── components/             # UI sections, modals, and SVG project visuals
-│   ├── data/                   # CV, technical interests, and project catalog
-│   ├── hooks/                  # GitHub public repository auto-sync hook
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── .env.example                # Optional contact form endpoint configuration
-├── vercel.json                 # Vercel SPA rewrites and security headers
-├── package.json
-└── vite.config.ts
+An immersive, futuristic developer portfolio that transforms skills into interactive 3D characters and projects into unique visual environments.
+
+## 🌟 Concept
+
+Instead of a traditional portfolio with static sections and cards, this experience invites visitors to explore a **Technology Universe** where:
+
+- **Every skill is a character** with unique animations and behaviors
+- **Every project has its own environment** matching its technical domain
+- **Interactive 3D scenes** create memorable exploration experiences
+- **Smooth animations** guide users through different technical worlds
+
+## 🎯 Features
+
+### Interactive Skill Characters
+
+Each technical skill is represented by an animated 3D character:
+
+- **🛡️ Cyber Guardian** (Cybersecurity) — Defensive engineering specialist
+- **🧠 Neural Architect** (AI/ML) — Intelligent systems researcher
+- **🚀 Space Explorer** (Space Technology) — Astrophysics signal analyst
+- **⚙️ Code Architect** (Software Engineering) — Systems design engineer
+- **🗄️ Data Engineer** (Backend Development) — Infrastructure specialist
+
+### Project Environments
+
+Projects are displayed in custom environments based on their domain:
+
+- **Space Station** — For satellite and astrophysics projects
+- **Cyber Command Center** — For security and fraud detection systems
+- **Neural Lab** — For AI/ML research projects
+- **Data Center** — For database and backend systems
+- **Civic Hub** — For government transparency platforms
+- **Code Realm** — For software engineering projects
+
+### Technical Stack
+
+- **React 19** with TypeScript for type-safe component architecture
+- **Three.js** + **React Three Fiber** for lightweight 3D rendering
+- **Framer Motion** for smooth UI animations and transitions
+- **GSAP** for advanced animation timelines
+- **Tailwind CSS 4** for responsive styling
+- **Vite 6** for optimized builds and fast development
+
+## 🏗️ Architecture
+
+```
+src/
+├── components/universe/     # Interactive 3D universe components
+│   ├── IntroSequence.tsx           # Animated introduction
+│   ├── UniverseScene.tsx           # Main 3D scene with characters
+│   ├── SkillCharacter3D.tsx        # Individual skill characters
+│   ├── SkillDetailView.tsx         # Skill deep-dive interface
+│   ├── ProjectDetailView.tsx       # Project exploration view
+│   ├── ProjectEnvironmentBackground.tsx  # Dynamic backgrounds
+│   ├── UniverseNavigation.tsx      # Navigation UI
+│   ├── ContactView.tsx             # Contact interface
+│   └── AboutView.tsx               # About section
+├── config/
+│   ├── characters.ts        # Character definitions and positions
+│   └── environments.ts      # Project environment configurations
+├── data/
+│   ├── interests.ts         # Technical skill data
+│   ├── profile.ts           # Personal information
+│   └── projects.ts          # Project portfolio
+└── types/
+    └── universe.ts          # TypeScript type definitions
 ```
 
-## Local Development
+## 🎨 Design Philosophy
+
+### Premium Futuristic Aesthetic
+
+- Aerospace technology inspiration
+- Advanced scientific laboratory visuals
+- Cybersecurity command center aesthetics
+- Modern architectural interfaces
+- Deep space and quantum computing themes
+
+### Performance Optimized
+
+- Lightweight 3D models and geometries
+- Lazy-loaded assets
+- Optimized particle systems
+- Respects `prefers-reduced-motion`
+- Smooth 60fps animations on average hardware
+
+### Accessibility First
+
+- Keyboard navigation support
+- Screen reader compatible
+- Clear focus indicators
+- Reduced motion support
+- Semantic HTML structure
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ (recommended: 20.x)
+- npm 9+
+
+### Installation
 
 ```bash
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Type-check
+npm run lint
 ```
 
-Open `http://localhost:5173` in your browser.
+### Development
 
-### Optional Contact Form Endpoint
+The portfolio runs on `http://localhost:5173` by default.
 
-By default, the validated contact form opens a pre-filled `mailto:` draft to `roshanbheel160@gmail.com`. To submit directly via Formspree or Web3Forms:
+Hot module replacement is enabled for instant feedback during development.
 
-1. Copy `.env.example` to `.env.local`
-2. Set `VITE_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id`
+## 📦 Deployment
 
-## Production Build & Type Check
+### Vercel (Recommended)
 
 ```bash
-npm run lint
-npm run build
-npm run preview
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
 ```
 
-## Deploy to Vercel
+The project is configured with `vercel.json` for optimal deployment.
 
-1. Push this repository to GitHub (or import it in Vercel).
-2. Keep the default **Vite** preset:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. Optionally add `VITE_CONTACT_ENDPOINT` under **Project Settings → Environment Variables**.
-4. Deploy — `vercel.json` handles SPA routing and security headers automatically.
+### Manual Build
+
+```bash
+npm run build
+```
+
+The production build will be in the `dist/` directory, ready to deploy to any static hosting service.
+
+## 🎮 User Experience Flow
+
+1. **Intro Animation** — Presents name, role, and university
+2. **Universe View** — Interactive 3D space with floating skill characters
+3. **Character Interaction** — Click characters to explore skills
+4. **Skill Deep Dive** — View technologies, focus areas, and related projects
+5. **Project Exploration** — Enter project-specific environments
+6. **Navigation** — Easy access to About, Contact, CV, and social links
+
+## 🔧 Customization
+
+### Adding New Characters
+
+Edit `src/config/characters.ts`:
+
+```typescript
+{
+  id: 'new-skill',
+  name: 'Character Name',
+  code: 'CODE-XX',
+  description: 'Character description',
+  color: '#HEX',
+  position: [x, y, z],
+  characterType: 'type',
+  animation: 'idle',
+  icon: '🎯',
+}
+```
+
+### Creating New Project Environments
+
+Edit `src/config/environments.ts`:
+
+```typescript
+'project-id': {
+  projectId: 'project-id',
+  environmentType: 'environment-name',
+  primaryColor: '#HEX',
+  secondaryColor: '#HEX',
+}
+```
+
+Add corresponding rendering logic in `ProjectEnvironmentBackground.tsx`.
+
+## 📄 License
+
+This portfolio design and codebase are created for Roshan Jagdesh.
+
+Personal information, projects, and content © 2024 Roshan Jagdesh. All rights reserved.
+
+Code architecture and components may be used as reference with attribution.
+
+## 👨‍💻 About
+
+**Roshan Jagdesh**  
+BS Computer Science Student  
+FAST-NUCES, Peshawar Campus (2023–Present)
+
+Building AI-powered systems, secure backends, and interactive software.
+
+- 🌐 GitHub: [@roshanjagdesh13](https://github.com/roshanjagdesh13)
+- 💼 LinkedIn: [roshan-jagdesh](https://www.linkedin.com/in/roshan-jagdesh/)
+- 📧 Email: roshanbheel160@gmail.com
+
+---
+
+**Built with passion for technology, design, and user experience.**
+
+*The ultimate goal: Make visitors feel like they're exploring a futuristic technology universe rather than scrolling through another developer portfolio.*

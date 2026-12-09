@@ -22,21 +22,21 @@ export function CvModal({ open, onClose }: CvModalProps) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#091009]/80 p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/80 p-6 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-modal-title"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex w-full max-w-md flex-col gap-4 rounded-lg border border-[#3E4A3C] bg-[#1B2119] p-6"
+        className="flex w-full max-w-md flex-col gap-4 rounded-lg border border-[#2E2E36] bg-[#18181C] p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <span className="font-mono text-xs font-medium text-[#67DF70]">
+            <span className="font-mono text-xs font-medium text-[#D6C4A1]">
               ~/cv/Roshan_Jagdesh_CV.pdf
             </span>
-            <h3 id="cv-modal-title" className="font-headline text-[20px] font-semibold text-[#DDE5D8]">
+            <h3 id="cv-modal-title" className="font-headline text-[20px] font-semibold text-[#F2EFE9]">
               Curriculum Vitae
             </h3>
           </div>
@@ -44,22 +44,22 @@ export function CvModal({ open, onClose }: CvModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close CV dialog"
-            className="inline-flex h-9 w-9 items-center justify-center rounded bg-[#252C24] text-[#DDE5D8] transition-colors hover:text-[#67DF70]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded bg-[#202026] text-[#F2EFE9] transition-colors hover:text-[#D6C4A1]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="text-[15px] leading-[24px] text-[#BDCAB8]">
+        <p className="text-[15px] leading-[24px] text-[#ACA9A2]">
           Download my official PDF resume or open it directly in a new browser tab. You can also view my experience on LinkedIn.
         </p>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#3E4A3C] pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#2E2E36] pt-4">
           <a
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded border border-[#3E4A3C] bg-[#252C24] px-3.5 py-2 text-xs font-medium text-[#DDE5D8] transition-colors hover:border-[#7BD0FF] hover:text-[#7BD0FF]"
+            className="rounded border border-[#2E2E36] bg-[#202026] px-3.5 py-2 text-xs font-medium text-[#F2EFE9] transition-colors hover:border-[#D6C4A1] hover:text-[#D6C4A1]"
           >
             LinkedIn
           </a>
@@ -67,7 +67,7 @@ export function CvModal({ open, onClose }: CvModalProps) {
             href={PROFILE.cvPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded border border-[#3E4A3C] bg-[#252C24] px-3.5 py-2 text-xs font-medium text-[#DDE5D8] transition-colors hover:border-[#67DF70]"
+            className="inline-flex items-center gap-1.5 rounded border border-[#2E2E36] bg-[#202026] px-3.5 py-2 text-xs font-medium text-[#F2EFE9] transition-colors hover:border-[#D6C4A1] hover:text-[#D6C4A1]"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open PDF</span>
@@ -75,7 +75,7 @@ export function CvModal({ open, onClose }: CvModalProps) {
           <a
             href={PROFILE.cvPath}
             download="Roshan_Jagdesh_CV.pdf"
-            className="inline-flex items-center gap-1.5 rounded bg-[#67DF70] px-4 py-2 text-xs font-medium text-[#00390D] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded bg-[#D6C4A1] px-4 py-2 text-xs font-medium text-[#12100C] transition-colors hover:bg-[#E5D6B8]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download CV</span>
