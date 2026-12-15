@@ -1,5 +1,6 @@
+import { useReveal } from "./hooks/useReveal";
 import { TechIcon } from "./components/TechIcon";
-import { memo, useState, useEffect } from "react";
+import { memo, useState, useEffect, useRef, type PointerEvent } from "react";
 import {
   Moon,
   Sun,
@@ -68,6 +69,7 @@ function Header() {
         if (e.key === "Escape") show(false);
       }}
     >
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="wrap bar">
         <a
           className="logo"
@@ -115,21 +117,58 @@ function Header() {
   );
 }
 const Hero = memo(function Hero() {
+  const scene = useRef<HTMLDivElement>(null);
+  const bounds = useRef<DOMRect>(null);
+  function trackPointer(event: PointerEvent<HTMLElement>) {
+    if (!bounds.current || !scene.current) return;
+    const rect = bounds.current;
+    scene.current.style.setProperty(
+      "--parallax-x",
+      ((event.clientX - rect.left) / rect.width - 0.5) * 36 + "px",
+    );
+    scene.current.style.setProperty(
+      "--parallax-y",
+      ((event.clientY - rect.top) / rect.height - 0.5) * 28 + "px",
+    );
+  }
   return (
-    <section id="home">
+    <section
+      id="home"
+      onPointerEnter={(event) => {
+        if (
+          event.pointerType === "mouse" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          bounds.current = event.currentTarget.getBoundingClientRect();
+        }
+      }}
+      onPointerMove={trackPointer}
+      onPointerLeave={() => {
+        bounds.current = null;
+        scene.current?.style.removeProperty("--parallax-x");
+        scene.current?.style.removeProperty("--parallax-y");
+      }}
+    >
       <div className="intro">
         <small className="status">
-          <i /> Open to internships
+          <i aria-hidden="true" /> {me.availability}
         </small>
         <h1>
-          Roshan
-          <br />
-          Jagdesh<span>.</span>
+          <span className="name-line">
+            <span>Roshan</span>
+          </span>
+          <span className="name-line">
+            <span>
+              Jagdesh<span className="name-period">.</span>
+            </span>
+          </span>
         </h1>
         <strong>Software Developer</strong>
         <p>
           I'm a Computer Science student at FAST-NUCES Peshawar building
-          full-stack applications and machine learning systems.
+          full-stack applications and machine learning systems. I’m seeking
+          internships and remote roles where I can contribute to meaningful
+          software projects and grow as a developer.
         </p>
         <div className="row">
           <a className="primary" href="#projects">
@@ -154,7 +193,8 @@ const Hero = memo(function Hero() {
           {me.location}
         </div>
       </div>
-      <div className="portrait" aria-hidden="true">
+      <div className="portrait" ref={scene} aria-hidden="true">
+        <div className="portrait-halo" />
         <div className="photo">
           <img
             fetchPriority="high"
@@ -205,38 +245,26 @@ export default function App() {
   const [modal, open] = useState<ProjectItem | "cv" | null>(null);
   const { autoProjects } = useGitHubRepos(me.githubUsername, CURATED_PROJECTS);
   const projects = [...CURATED_PROJECTS, ...autoProjects];
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          observer.unobserve(e.target);
-        }
-      }),
-    );
-    document
-      .querySelectorAll("section:not(#home),.skill")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const main = useReveal<HTMLElement>("[data-reveal]:not(.card)");
   return (
     <>
       <a href="#home" className="skip">
         Skip navigation
       </a>
       <Header />
-      <main className="wrap">
+      <main className="wrap" ref={main}>
         <Hero />
         <Work projects={projects} open={open} />
         <section id="skills">
           <small>Toolbox</small>
-          <h2>
+          <h2 data-reveal>
             Technical skills<span>.</span>
           </h2>
           <div className="skills">
             {SKILL_CARDS.map(({ title, items, icon: Icon }, i) => (
               <article
                 className="skill"
+                data-reveal
                 key={title}
                 style={{ animationDelay: (i % 3) * 90 + "ms" }}
               >
@@ -255,11 +283,15 @@ export default function App() {
           </div>
         </section>
         <section id="about" className="split">
-          <div>
+          <div data-reveal>
             <small>Background</small>
             <h2>
               About me<span>.</span>
             </h2>
+            <p className="opportunity">
+              I’m open to internships, remote software development roles, and
+              collaboration on meaningful software projects.
+            </p>
             {me.aboutParagraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -270,7 +302,7 @@ export default function App() {
           <div>
             <h3>Education</h3>
             {me.education.map((ed) => (
-              <article className="study" key={ed.degree}>
+              <article className="study" data-reveal key={ed.degree}>
                 <small>{ed.duration}</small>
                 <h3>{ed.degree}</h3>
                 {ed.institution} · {ed.location}
@@ -281,7 +313,7 @@ export default function App() {
         </section>
         <section id="research">
           <small>Independent & academic work</small>
-          <h2>
+          <h2 data-reveal>
             Experience & research<span>.</span>
           </h2>
           <div id="results">
@@ -301,7 +333,7 @@ export default function App() {
           <div className="split">
             <div>
               {RESEARCH_ITEMS.map(({ title, description, icon: Icon }) => (
-                <article key={title}>
+                <article key={title} data-reveal>
                   <h3>
                     <Icon /> {title}
                   </h3>
@@ -312,7 +344,7 @@ export default function App() {
             <div>
               <h3>Explore by interest</h3>
               {TECHNICAL_INTERESTS.map((t) => (
-                <details key={t.id}>
+                <details key={t.id} data-reveal>
                   <summary>{t.title}</summary>
                   <p>{t.description}</p>
                   {projects

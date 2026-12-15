@@ -79,12 +79,13 @@ export function ContactSection({ onOpenCv }: ContactSectionProps) {
 
   return (
     <section id="contact" className="split">
-      <div>
+      <div data-reveal>
         <small>Contact</small>
         <h2>Let's talk.</h2>
         <p>
-          I'm open to software engineering internships, AI collaborations and
-          technical discussions.
+          Hiring for an internship or remote software role? I’d love to hear
+          from you. I’m also available to collaborate on meaningful software
+          projects, including full-stack and machine learning work.
         </p>
         <a href={"mailto:" + PROFILE.email}>
           {PROFILE.email} <ArrowUpRight />
@@ -98,7 +99,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps) {
           Preview CV
         </button>
       </div>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-reveal onSubmit={handleSubmit} noValidate>
         <label>
           Name
           <input

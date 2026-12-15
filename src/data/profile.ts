@@ -7,6 +7,7 @@ export interface EducationEntry {
 }
 
 export const PROFILE = {
+  availability: 'Open to Internships & Remote Opportunities',
   name: 'Roshan Jagdesh',
   role: 'BS Computer Science Student · FAST-NUCES Peshawar',
   graduation: '2023–Present',

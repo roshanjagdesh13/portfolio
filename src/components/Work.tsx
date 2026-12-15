@@ -1,3 +1,4 @@
+import { useReveal } from "../hooks/useReveal";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { ArrowUpRight, X, Github } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectItem } from "../data/projects";
@@ -106,9 +107,13 @@ export function Work({
       ? p.tier === "flagship"
       : filter === "All" || p.categories.some((c) => c === filter),
   );
+  const grid = useReveal<HTMLDivElement>(
+    ".card",
+    filtered.map((project) => project.id).join(","),
+  );
   return (
     <section id="projects">
-      <div className="bar">
+      <div className="bar" data-reveal>
         <div>
           <small>Portfolio</small>
           <h2>
@@ -124,16 +129,20 @@ export function Work({
           </select>
         </label>
       </div>
-      <div className="grid" key={filter}>
+      <div className="grid" key={filter} ref={grid}>
         {filtered.map((p, i) => (
           <button
             key={p.id}
             className="card"
+            data-reveal
             style={{ animationDelay: Math.min(i, 5) * 70 + "ms" }}
             onClick={() => open(p)}
           >
             <div className="art">
               <ProjectVisual project={p} />
+              <span className="preview-action" aria-hidden="true">
+                View project <ArrowUpRight />
+              </span>
             </div>
             <div className="copy">
               <small>
