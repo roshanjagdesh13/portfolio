@@ -38,3 +38,5 @@ The site uses React, TypeScript, Vite, a self-hosted Manrope font and Lucide ico
 - Vite emits static language landing pages, project pages, a sitemap and robots directives. Development uses the shared project page with a query parameter.
 - The contact form opens a draft by default. A public JSON endpoint can be set at build time through `VITE_CONTACT_ENDPOINT`. Never place credentials in client-side environment variables.
 - Pushes to `main` run linting and the production build before publishing `dist/` to GitHub Pages.
+
+Run "npm run test:build" after the build to verify deployment paths, the sitemap, and page metadata. Pull requests run the same checks without deploying.
