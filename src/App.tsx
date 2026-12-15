@@ -48,24 +48,51 @@ function Header() {
     }
   }, [dark]);
   useEffect(() => {
+    const sections = links.map((label) => ({
+      label,
+      element: document.getElementById(label.toLowerCase()),
+    }));
+    let frame = 0;
+    let positions: { label: string; top: number }[] = [];
+    let bottom = Infinity;
+
     function update() {
-      const current = links
-        .filter(
-          (l) =>
-            (document.getElementById(l.toLowerCase())?.getBoundingClientRect()
-              .top ?? Infinity) < 150,
-        )
-        .pop();
-      set(
-        window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 2
-          ? "Contact"
-          : current || "Home",
-      );
+      const y = window.scrollY;
+      const current = positions
+        .map(({ top }) => top < y + 150)
+        .lastIndexOf(true);
+      const label =
+        y >= bottom - 2 ? "Contact" : (positions[current]?.label ?? "Home");
+      set((previous) => (previous === label ? previous : label));
     }
-    update();
-    window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
+    function measure() {
+      positions = sections.map(({ label, element }) => ({
+        label,
+        top: element
+          ? element.getBoundingClientRect().top + window.scrollY
+          : Infinity,
+      }));
+      bottom = document.documentElement.scrollHeight - window.innerHeight;
+      update();
+    }
+    function schedule() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", schedule, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", schedule);
+    };
   }, []);
   return (
     <header

@@ -379,3 +379,8 @@ meter {
   font-family: inherit;
   letter-spacing: normal;
 }
+
+/* Keep theme switches to one palette update on long pages. */
+body {
+  transition: none;
+}
