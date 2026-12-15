@@ -1,3 +1,4 @@
+import { useLocale } from "../locales";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import { PROFILE } from "../data/profile";
@@ -13,6 +14,7 @@ interface FormErrors {
 }
 
 export function ContactSection({ onOpenCv }: ContactSectionProps) {
+  const { t, language } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -80,13 +82,9 @@ export function ContactSection({ onOpenCv }: ContactSectionProps) {
   return (
     <section id="contact" className="split">
       <div data-reveal>
-        <small>Contact</small>
-        <h2>Let's talk.</h2>
-        <p>
-          Hiring for an internship or remote software role? I’d love to hear
-          from you. I’m also available to collaborate on meaningful software
-          projects, including full-stack and machine learning work.
-        </p>
+        <small>{t("contact")}</small>
+        <h2>{t("talk")}.</h2>
+        <p>{t("contactIntro")}</p>
         <a href={"mailto:" + PROFILE.email}>
           {PROFILE.email} <ArrowUpRight />
         </a>
@@ -96,22 +94,22 @@ export function ContactSection({ onOpenCv }: ContactSectionProps) {
         </a>
         <br />
         <button className="outline" onClick={onOpenCv}>
-          Preview CV
+          {t("cv")}
         </button>
       </div>
-      <form data-reveal onSubmit={handleSubmit} noValidate>
+      <form lang={language} data-reveal onSubmit={handleSubmit} noValidate>
         <label>
-          Name
+          {t("name")}
           <input
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />
-          {errors.name}
+          <span lang="en">{errors.name}</span>
         </label>
         <label>
-          Email
+          {t("email")}
           <input
             type="email"
             autoComplete="email"
@@ -119,22 +117,22 @@ export function ContactSection({ onOpenCv }: ContactSectionProps) {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          {errors.email}
+          <span lang="en">{errors.email}</span>
         </label>
         <label>
-          Message
+          {t("message")}
           <textarea
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             required
           />
-          {errors.message}
+          <span lang="en">{errors.message}</span>
         </label>
         <button className="primary" disabled={status.type === "submitting"}>
           {import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
-            ? "Send message"
-            : "Open email draft"}{" "}
+            ? t("send")
+            : t("draft")}{" "}
           <Send />
         </button>
         <div role="status">

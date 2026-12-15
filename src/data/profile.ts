@@ -20,7 +20,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/roshanjagdesh13',
   linkedinUrl: 'https://www.linkedin.com/in/roshan-jagdesh/',
   cvPath: import.meta.env.BASE_URL + 'Roshan_Jagdesh_CV.pdf',
-  photoPath: import.meta.env.BASE_URL + 'profile.jpg',
+  photoPath: import.meta.env.BASE_URL + 'profile.webp',
   headline: 'Engineering intelligent systems from telemetry to full-stack.',
   subheadline:
     'Computer Science undergraduate at FAST-NUCES Peshawar building AI-powered risk engines, civic-tech platforms, secure backends, and interactive 3D software.',

@@ -1,41 +1,40 @@
 # Roshan Jagdesh
 
-[Visit the portfolio](https://roshanjagdesh13.github.io/portfolio/) · [Interactive Universe](https://roshanjagdesh13.github.io/portfolio/universe.html)
+[Live portfolio](https://roshanjagdesh13.github.io/portfolio/) · [Example case study](https://roshanjagdesh13.github.io/portfolio/project-ai-lab-magic.html) · [Interactive Universe](https://roshanjagdesh13.github.io/portfolio/universe.html)
 
-Computer Science student at FAST-NUCES Peshawar working on full-stack applications, machine learning and backend systems.
+Roshan is a Computer Science student at FAST-NUCES Peshawar who builds full-stack applications and machine learning systems. He is open to internships, remote roles and software collaboration.
 
-![Desktop portfolio in Chrome](docs/desktop.jpg)
+![Desktop portfolio](docs/desktop.jpg)
 
-<details>
-<summary>Mobile screenshot</summary>
-<img src="docs/mobile.jpg" width="390" alt="Mobile portfolio in Chrome">
-</details>
+[Mobile screenshot](docs/mobile.jpg)
 
-## Features
+## Explore the portfolio
 
-- Four featured projects, category filters and keyboard-accessible project dialogs. Project cards use illustrations. MAGIC includes a real model comparison screenshot and PakTransparent includes a labeled mobile design reference from the source repositories.
-- Curated project data remains available if the public GitHub API is offline. Additional public repositories are cached for 15 minutes.
-- Search by interest through the expandable research topics, preview the CV or download the PDF.
-- Light and dark themes, reduced motion support, animated project statistics and responsive navigation.
-- A separate interactive skills universe keeps the canvas, Framer Motion and Tailwind styles off the main page.
+- Thirteen shareable case studies cover applied ML, full-stack software, civic technology, Java architecture and algorithm practice.
+- Interactive architectural stages explain project behavior. The lazy-loaded demonstrations include a CSS 3D cube, an annotated Codeforces calculation and a model comparison based on results published in the MAGIC repository.
+- Demonstrations use labeled sample data where applicable. The MAGIC image is an application screenshot, and the PakTransparent mobile image is a design reference. Other previews are conceptual illustrations.
+- Select a technology in the skills section to see related projects. The public GitHub sync keeps the archive discoverable and falls back to curated data if the API is unavailable.
+- English is the default. The home page and case studies have localized navigation, recruiter summaries, contact labels and curated project summaries in Urdu, Hindi, Arabic, German, French, Spanish and Simplified Chinese. Urdu and Arabic use right-to-left layout. Detailed technical notes, some UI labels and the separate Universe remain in English.
+- Light and dark themes, keyboard controls and reduced-motion preferences are supported.
 
-## Local development
+## Run locally
 
 Use Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
+npm run lint
+npm run build
+npm run preview
 ```
 
-Run `npm run lint` for TypeScript checks. Run `npm run build` to type-check and generate both HTML entries in `dist/`. Serve that build with `npm run preview`.
+The site uses React, TypeScript, Vite, a self-hosted Manrope font and Lucide icons. The optional Universe uses Framer Motion and Tailwind CSS. The project demonstrations use browser primitives and load on demand. WebP variants reduce image transfer while the original files remain available at their previous paths.
 
-## Maintenance
+## Maintain and deploy
 
-The site uses React 19, TypeScript, Vite, Lucide and locally hosted Manrope. Edit personal information and project records in `src/data/`. Keep the portrait and CV in `public/`. Refresh the README screenshots and social preview when the layout changes.
-
-The form opens a draft in the visitor's email application by default. To use a public JSON form endpoint, set `VITE_CONTACT_ENDPOINT` at build time. It must accept POST requests with name, email and message fields. Never place secrets in client variables.
-
-## Deployment
-
-GitHub Actions installs locked dependencies, type-checks, builds and publishes only `dist/` on pushes to main. Pages uses GitHub Actions as the deployment source. Relative asset paths support the repository subdirectory and root hosting.
+- Edit project facts in `src/data/projects.ts`, case study stages in `src/data/caseStudies.ts` and professional information in `src/data/profile.ts`.
+- Edit translations in `src/locales.ts`, `src/data/languages.ts` and `src/data/projectTranslations.ts`.
+- Vite emits static language landing pages, project pages, a sitemap and robots directives. Development uses the shared project page with a query parameter.
+- The contact form opens a draft by default. A public JSON endpoint can be set at build time through `VITE_CONTACT_ENDPOINT`. Never place credentials in client-side environment variables.
+- Pushes to `main` run linting and the production build before publishing `dist/` to GitHub Pages.

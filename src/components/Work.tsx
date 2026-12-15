@@ -1,6 +1,9 @@
+import { projectLink } from "../projectLink";
+import { useLocale } from "../locales";
+import { projectSummary } from "../data/projectTranslations";
 import { useReveal } from "../hooks/useReveal";
 import { useState, useRef, useEffect, type ReactNode } from "react";
-import { ArrowUpRight, X, Github } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectItem } from "../data/projects";
 import { ProjectVisual } from "./ProjectVisual";
 
@@ -44,63 +47,8 @@ function Tags({ items }: { items: string[] }) {
     </div>
   );
 }
-export function Details({ project: p }: { project: ProjectItem }) {
-  return (
-    <>
-      <small>
-        {p.visibility} {p.license}
-      </small>
-      <h2 id="detail">{p.title}</h2>
-      <p>{p.description}</p>
-      {p.id === "ai-lab-magic" && (
-        <a href="./assets/magic.png" target="_blank" rel="noreferrer">
-          <img
-            className="evidence"
-            src="./assets/magic.png"
-            alt="MAGIC model comparison screen, open full size"
-          />
-        </a>
-      )}
-      {p.id === "paktransparent-app" && (
-        <figure>
-          <a href="./assets/citizen.png" target="_blank" rel="noreferrer">
-            <img
-              className="evidence"
-              src="./assets/citizen.png"
-              alt="Citizen dashboard design, open full size"
-            />
-          </a>
-          <figcaption>Mobile design reference</figcaption>
-        </figure>
-      )}
-      <Tags items={p.technologies} />
-      <ul>
-        {p.highlights.map((h) => (
-          <li key={h}>{h.replaceAll("`", "")}</li>
-        ))}
-      </ul>
-      <div className="row">
-        {p.visibility !== "Private" && (
-          <a className="primary" href={p.githubUrl}>
-            <Github /> View repository
-          </a>
-        )}
-        {p.liveUrl?.startsWith("https://") && (
-          <a href={p.liveUrl}>
-            Project website <ArrowUpRight />
-          </a>
-        )}
-      </div>
-    </>
-  );
-}
-export function Work({
-  projects,
-  open,
-}: {
-  projects: ProjectItem[];
-  open: (p: ProjectItem) => void;
-}) {
+export function Work({ projects }: { projects: ProjectItem[] }) {
+  const { t, language } = useLocale();
   const [filter, set] = useState("Featured");
   const filtered = projects.filter((p) =>
     filter === "Featured"
@@ -115,48 +63,51 @@ export function Work({
     <section id="projects">
       <div className="bar" data-reveal>
         <div>
-          <small>Portfolio</small>
+          <small>{t("projects")}</small>
           <h2>
-            Selected projects<span>.</span>
+            {t("portfolio")}
+            <span>.</span>
           </h2>
         </div>
         <label>
-          Filter projects{" "}
+          {t("filter")}{" "}
           <select value={filter} onChange={(e) => set(e.target.value)}>
             {["Featured", ...PROJECT_CATEGORIES].map((c) => (
-              <option key={c}>{c}</option>
+              <option key={c} value={c}>
+                {t(c.toLowerCase())}
+              </option>
             ))}
           </select>
         </label>
       </div>
       <div className="grid" key={filter} ref={grid}>
         {filtered.map((p, i) => (
-          <button
+          <a
             key={p.id}
-            className="card"
+            className={"card card-" + p.visualType}
             data-reveal
             style={{ animationDelay: Math.min(i, 5) * 70 + "ms" }}
-            onClick={() => open(p)}
+            href={projectLink(p)}
           >
             <div className="art">
               <ProjectVisual project={p} />
               <span className="preview-action" aria-hidden="true">
-                View project <ArrowUpRight />
+                {t("overview")} <ArrowUpRight />
               </span>
             </div>
             <div className="copy">
               <small>
-                {p.visibility === "Private"
-                  ? "Private project"
-                  : p.categories[0]}
+                {p.visibility === "Private" ? t("private") : p.categories[0]}
               </small>
               <h3>
                 {p.title.split(" — ")[0]} <ArrowUpRight />
               </h3>
-              <p>{p.subtitle}</p>
+              <p>
+                {language === "en" ? p.subtitle : projectSummary(p, language)}
+              </p>
               <Tags items={p.technologies.slice(0, 4)} />
             </div>
-          </button>
+          </a>
         ))}
       </div>
       {filter !== "All" && (
@@ -168,7 +119,7 @@ export function Work({
             document.querySelector("#projects")?.scrollIntoView();
           }}
         >
-          View all projects ({projects.length})
+          {t("view")} ({projects.length})
         </button>
       )}
     </section>
