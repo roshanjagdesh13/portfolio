@@ -9,8 +9,8 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
     return (
       <div className="relative h-56 w-full overflow-hidden border-b border-[#2E2E36] bg-[#09090B]">
         <img
-          src={project.visualAsset}
-          alt={`${project.title} preview`}
+          src={import.meta.env.BASE_URL + project.visualAsset.slice(1)}
+          alt={`${project.title} illustration`}
           loading="lazy"
           className="h-full w-full object-cover"
         />

@@ -33,12 +33,23 @@ export type ProjectVisualType =
   | 'ttech-private'
   | 'github-auto';
 
+export type ProjectEnvironmentType =
+  | 'finomaly-cyber'
+  | 'gamma-particle'
+  | 'civic-governance'
+  | 'webxr-spatial'
+  | 'sql-analytics'
+  | 'system-architecture'
+  | 'web-platform'
+  | 'code-archive';
+
 export interface ProjectItem {
   id: string;
   repoFullName?: string;
   title: string;
   subtitle: string;
   tier: 'flagship' | 'engineering' | 'algorithms';
+  environmentType?: ProjectEnvironmentType;
   visibility: 'Public' | 'Private' | 'Collaboration';
   license?: string;
   description: string;

@@ -6,3 +6,8 @@ dist
 *.log
 *.zip
 tsconfig.tsbuildinfo
+
+.qa/
+.env.*
+!.env.example
+.vercel/
