@@ -1,3 +1,4 @@
+import { isPortfolioRepository } from "./publicProjectFilter";
 import { useEffect, useState } from "react";
 import type { InterestId } from "../data/interests";
 import type { ProjectCategory, ProjectItem } from "../data/projects";
@@ -5,6 +6,7 @@ import type { ProjectCategory, ProjectItem } from "../data/projects";
 interface GitHubRepo {
   id: number;
   name: string;
+  private?: boolean;
   full_name: string;
   description: string | null;
   language: string | null;
@@ -103,7 +105,9 @@ export function useGitHubRepos(
   useEffect(() => {
     if (!enabled) return;
     let active = true;
+    const controller = new AbortController();
     const cacheKey = `rj_gh_repos_v2_${username}`;
+    const noCuratedRepos = new Set<string>();
     const known = new Set(
       curatedProjects
         .map((p) => p.repoFullName?.toLowerCase())
@@ -114,11 +118,13 @@ export function useGitHubRepos(
 
     const processRepos = (repos: GitHubRepo[]) => {
       if (!active) return;
-      const publicNonForks = repos.filter((r) => !r.fork && !r.archived);
+      const publicNonForks = repos.filter((r) =>
+        isPortfolioRepository(r, noCuratedRepos),
+      );
       setTotalPublicRepos(publicNonForks.length);
 
       const newItems: ProjectItem[] = publicNonForks
-        .filter((r) => !known.has(r.full_name.toLowerCase()))
+        .filter((r) => isPortfolioRepository(r, known))
         .sort(
           (a, b) =>
             new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
@@ -196,6 +202,7 @@ export function useGitHubRepos(
       `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`,
       {
         headers: { Accept: "application/vnd.github+json" },
+        signal: controller.signal,
       },
     )
       .then((res) => {
@@ -203,7 +210,9 @@ export function useGitHubRepos(
         return res.json() as Promise<GitHubRepo[]>;
       })
       .then((repos) => {
-        if (!Array.isArray(repos)) return;
+        if (!active) return;
+        if (!Array.isArray(repos))
+          throw new Error("Unexpected GitHub repository response");
         try {
           localStorage.setItem(
             cacheKey,
@@ -215,6 +224,7 @@ export function useGitHubRepos(
         processRepos(repos);
       })
       .catch(() => {
+        if (!active) return;
         try {
           const stale = localStorage.getItem(cacheKey);
           if (stale) {
@@ -232,6 +242,7 @@ export function useGitHubRepos(
 
     return () => {
       active = false;
+      controller.abort();
     };
   }, [username, curatedProjects, enabled]);
 
