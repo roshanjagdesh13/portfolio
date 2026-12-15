@@ -58,7 +58,11 @@ select {
   cursor: pointer;
   font-weight: 700;
   text-decoration: none;
-  transition: 0.24s;
+  transition:
+    color 0.24s,
+    background-color 0.24s,
+    transform 0.24s,
+    box-shadow 0.24s;
 }
 button {
   background: none;
@@ -115,7 +119,7 @@ header {
   top: 0;
   z-index: 4;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(16px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 header .bar {
@@ -299,7 +303,6 @@ footer {
   position: relative;
   justify-self: end;
   isolation: isolate;
-  animation: up 0.85s backwards;
 }
 .portrait:before {
   content: "";
@@ -832,4 +835,20 @@ figure {
 }
 #home:focus {
   outline: none;
+}
+
+/* Keep card dimensions stable while skipping offscreen layout and painting. */
+.art {
+  aspect-ratio: 2;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none;
+}
+.skill {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 195px;
+}
+@media (max-width: 800px) {
+  .skill {
+    contain-intrinsic-block-size: auto 155px;
+  }
 }

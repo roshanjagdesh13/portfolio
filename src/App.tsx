@@ -1,5 +1,5 @@
 import { TechIcon } from "./components/TechIcon";
-import { useState, useEffect } from "react";
+import { memo, useState, useEffect } from "react";
 import {
   Moon,
   Sun,
@@ -72,7 +72,7 @@ function Header() {
         <a
           className="logo"
           href="#home"
-          aria-label="Roshan Jagdesh home"
+          aria-label="RJ. Roshan Jagdesh home"
           onClick={() => show(false)}
         >
           RJ<span>.</span>
@@ -114,7 +114,7 @@ function Header() {
     </header>
   );
 }
-function Hero() {
+const Hero = memo(function Hero() {
   return (
     <section id="home">
       <div className="intro">
@@ -156,7 +156,13 @@ function Hero() {
       </div>
       <div className="portrait" aria-hidden="true">
         <div className="photo">
-          <img width="473" height="473" src={me.photoPath} alt="" />
+          <img
+            fetchPriority="high"
+            width="473"
+            height="473"
+            src={me.photoPath}
+            alt=""
+          />
         </div>
         <div className="orbit" />
         <div className="orbit second" />
@@ -168,7 +174,7 @@ function Hero() {
       </div>
     </section>
   );
-}
+});
 function Count({ value }: { value: number }) {
   const [n, set] = useState(value);
   useEffect(() => {

@@ -13,7 +13,7 @@ const projects = CURATED_PROJECTS.filter((p) => p.visibility !== "Private");
 function Universe() {
   const [character, select] = useState<UniverseCharacter | null>(null);
   const [project, open] = useState<ProjectItem | null>(null);
-  useEffect(() => window.scrollTo(0, 0), [character, project]);
+  useEffect(() => { window.scrollTo(0, 0); }, [character, project]);
   return (
     <MotionConfig reducedMotion="user">
       <StarfieldCanvas />
